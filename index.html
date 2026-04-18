@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE 2026 Countdown & Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="theme-wrapper">
+        <button class="theme-btn" id="themeToggleBtn" onclick="toggleThemeMenu()" title="Change Theme">
+            🎨
+        </button>
+        <div class="theme-menu" id="themeMenu">
+            <div class="theme-option" onclick="setTheme('default')" style="background: #232526; border: 1px solid #555;" title="Default Dark"></div>
+            <div class="theme-option" onclick="setTheme('light')" style="background: #f5f7fa; border: 1px solid #ccc;" title="Light Mode"></div>
+            <div class="theme-option" onclick="setTheme('midnight')" style="background: #0f2027; border: 1px solid #1f4068;" title="Midnight Blue"></div>
+            <div class="theme-option" onclick="setTheme('forest')" style="background: #134e5e; border: 1px solid #2d6a4f;" title="Forest Focus"></div>
+        </div>
+    </div>
+
+    <div class="streak-container" title="Daily Login Streak">
+        <span class="streak-icon">🔥</span>
+        <span id="streakCount">0</span> Day Streak
+    </div>
+
+    <div class="container">
+        <h1>JEE ADVANCED 2026 CALLING BACHA</h1>
+        <div class="subtitle">Focus. Consistency. Discipline.</div>
+
+        <div class="countdown-grid">
+            <div class="glass-card time-card">
+                <span class="number" id="days">000</span>
+                <span class="label">Days</span>
+            </div>
+            <div class="glass-card time-card">
+                <span class="number" id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="glass-card time-card">
+                <span class="number" id="minutes">00</span>
+                <span class="label">Minutes</span>
+            </div>
+            <div class="glass-card time-card">
+                <span class="number" id="seconds">00</span>
+                <span class="label">Seconds</span>
+            </div>
+        </div>
+        <div class="quote-box" id="quote">
+            "Success is the sum of small efforts, repeated day in and day out."
+        </div>
+
+        <div class="tools-grid">
+            <div class="glass-card tool-card">
+                <div class="tool-header">
+                    Daily Targets
+                    <span style="font-size: 0.8rem; opacity: 0.7;" id="task-count">0/0</span>
+                </div>
+                <div class="todo-input-group">
+                    <input type="text" id="todoInput" class="todo-input" placeholder="Chapter / Topic...">
+                    <button onclick="addTodo()" class="todo-btn">+</button>
+                </div>
+                <ul id="todoList" class="todo-list">
+                    </ul>
+            </div>
+
+            <div class="glass-card tool-card">
+                <div class="tool-header">
+                    Focus Station
+                    <span style="font-size: 0.7rem; opacity: 0.6; font-weight: 400; background: var(--glass-bg); padding: 2px 6px; border-radius: 4px;">Pomodoro</span>
+                </div>
+                
+                <div class="timer-display" id="timerDisplay">25:00</div>
+                
+                <div class="focus-stats">
+                    <div class="stat-item" title="Sessions Completed Today">
+                        <span class="stat-label">Sessions Completed:</span> 
+                        <span id="sessionCount" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item" title="Total Time Studied Today">
+                        <span class="stat-label">Study Time:</span> 
+                        <span id="totalFocusTime" class="stat-value">0h 0m 0s</span>
+                    </div>
+                </div>
+
+                <div class="timer-config">
+                    <div class="config-item">
+                        <label>Focus (min)</label>
+                        <input type="number" id="focusTimeInput" class="time-input" value="25" min="1" max="180">
+                    </div>
+                    <div class="config-item">
+                        <label>Break (min)</label>
+                        <input type="number" id="breakTimeInput" class="time-input" value="5" min="1" max="60">
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button onclick="startFocus()" class="timer-btn focus" id="btn-focus">Start Focus</button>
+                    <button onclick="startBreak()" class="timer-btn break" id="btn-break">Start Break</button>
+                    <button onclick="toggleTimer()" class="timer-btn toggle" id="btn-toggle" style="display:none;">Pause</button>
+                    <button onclick="stopTimer()" class="timer-btn stop" id="btn-stop" style="display:none;">Stop</button>
+                    <button onclick="resetTimer()" class="timer-btn reset" id="btn-reset">Reset</button>
+                </div>
+
+                <div style="text-align: center; margin-top: 1rem; font-size: 0.85rem; opacity: 0.7; min-height: 1.2em;" id="timerStatus">
+                    Ready to grind?
+                </div>
+            </div>
+        </div>
+
+        <div class="tools-grid">
+            <div class="glass-card tool-card">
+                <div class="tool-header">
+                    Weekly Goals
+                    <span style="font-size: 0.8rem; opacity: 0.7;" id="weekly-count">0/0</span>
+                </div>
+                <div class="todo-input-group">
+                    <input type="text" id="weeklyInput" class="todo-input" placeholder="Goal for this week...">
+                    <button onclick="addWeekly()" class="todo-btn">+</button>
+                </div>
+                <ul id="weeklyList" class="todo-list">
+                    </ul>
+            </div>
+
+            <div class="glass-card tool-card">
+                <div class="tool-header">Quick Scratchpad</div>
+                <textarea id="scratchpad" class="scratchpad-area" placeholder="Write down important formulas, reminders, or sudden ideas..."></textarea>
+            </div>
+        </div>
+
+        <div class="glass-card tracker-container" style="margin-bottom: 0;">
+            <div class="tool-header">Syllabus Completion Status</div>
+            <div class="progress-wrapper">
+                <div class="progress-item">
+                    <div class="progress-label"><span>Physics</span> <span id="prog-phy-text">0%</span></div>
+                    <div class="progress-bar"><div class="progress-fill physics" id="prog-phy-bar"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label"><span>Maths</span> <span id="prog-math-text">0%</span></div>
+                    <div class="progress-bar"><div class="progress-fill maths" id="prog-math-bar"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label"><span>Chemistry</span> <span id="prog-chem-text">0%</span></div>
+                    <div class="progress-bar"><div class="progress-fill chemistry" id="prog-chem-bar"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card tracker-container">
+            <div class="tool-header">Syllabus Tracker</div>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('physics')">Physics</button>
+                <button class="tab-btn" onclick="switchTab('maths')">Maths</button>
+                <button class="tab-btn" onclick="switchTab('chemistry')">Chemistry</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="trackerTable">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Chapter</th>
+                            <th>Theory</th>
+                            <th>PYQs</th>
+                            <th>Special Problems</th>
+                            <th>Revision (I/II/III)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trackerBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="glass-card tracker-container">
+            <div class="tool-header">
+                Mistake Analysis Log
+                <span style="font-size: 0.8rem; font-weight: 400; opacity: 0.7;">(Learn from your errors)</span>
+            </div>
+            
+            <div class="todo-input-group" style="flex-wrap: wrap; gap: 10px;">
+                <input type="text" id="mistakeTopic" class="todo-input" placeholder="Topic (e.g., Rotation)" style="flex: 2; min-width: 150px;">
+                <select id="mistakeType" class="todo-input" style="flex: 1; min-width: 120px; cursor: pointer;">
+                    <option value="Conceptual">Conceptual Error</option>
+                    <option value="Calculation">Calculation Error</option>
+                    <option value="Silly">Silly Mistake</option>
+                    <option value="Time">Time Mgmt</option>
+                </select>
+                <input type="text" id="mistakeNote" class="todo-input" placeholder="What did I learn?" style="flex: 3; min-width: 200px;">
+                <button onclick="addMistake()" class="todo-btn">Log</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="mistakeTable">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Topic</th>
+                            <th>Type</th>
+                            <th style="text-align: left;">Learning Note</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mistakeBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="glass-card tracker-container">
+            <div class="tool-header">Mock Test Performance</div>
+            
+            <div class="todo-input-group" style="flex-wrap: wrap; gap: 10px;">
+                <input type="date" id="mockDate" class="todo-input" style="flex: 1; min-width: 130px;">
+                <input type="number" id="mockP" class="todo-input" placeholder="Phy" style="width: 80px;">
+                <input type="number" id="mockC" class="todo-input" placeholder="Chem" style="width: 80px;">
+                <input type="number" id="mockM" class="todo-input" placeholder="Math" style="width: 80px;">
+                <button onclick="addMockScore()" class="todo-btn">Log Score</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="mockTable">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Date</th>
+                            <th>Physics</th>
+                            <th>Chemistry</th>
+                            <th>Maths</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mockBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="target-date">Target: May 17, 2026</div>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <span>Created by <strong class="creator-name">Abhiraj</strong></span>
+            <a href="https://www.instagram.com/0.4.1.4.0/" target="_blank" class="insta-link" title="Follow on Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
