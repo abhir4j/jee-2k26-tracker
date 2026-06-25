@@ -31,7 +31,7 @@ if (savedTheme) {
 
 
 // --- EXISTING COUNTDOWN LOGIC ---
-const targetDate = new Date("May 17, 2026 00:00:00").getTime();
+const targetDate = new Date("Jan 21, 2027 00:00:00").getTime();
 const daysEl = document.getElementById('days');
 const hoursEl = document.getElementById('hours');
 const minutesEl = document.getElementById('minutes');
